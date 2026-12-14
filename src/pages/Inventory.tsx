@@ -39,6 +39,7 @@ type Vehicle = {
   subtitle: string
   price: number
   autoScoutUrl: string
+  cardImage?: { src: string; alt: string }
   galleryImages: { id: number; src: string; alt: string }[]
 }
 
@@ -51,6 +52,10 @@ const vehicles: Vehicle[] = [
     price: 43800,
     autoScoutUrl:
       'https://www.autoscout24.ch/de/d/20980140?utm_source=app_share&utm_medium=social-network&utm_campaign=as24_share_ios',
+    cardImage: {
+      src: '/current/car_1/card_2.jpg',
+      alt: 'Audi RS Q3 Frontansicht schräg',
+    },
     galleryImages: [
       { id: 1, src: '/current/car_1/card_1.jpg', alt: 'Audi RS Q3 Frontansicht' },
       { id: 2, src: '/current/car_1/card_2.jpg', alt: 'Audi RS Q3 Frontansicht schräg' },
@@ -351,8 +356,8 @@ export default function Inventory() {
                   }}
                 >
                   <Image
-                    src={item.galleryImages[0].src}
-                    alt={item.galleryImages[0].alt}
+                    src={(item.cardImage ?? item.galleryImages[0]).src}
+                    alt={(item.cardImage ?? item.galleryImages[0]).alt}
                     w={{
                       base: '100%',
                       sm: viewMode === 'list' ? '300px' : '100%',

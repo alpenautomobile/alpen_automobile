@@ -310,7 +310,7 @@ export default function NavBar() {
                           as="button"
                           type="button"
                           key={item.to}
-                          mt={item.label === 'Fahrzeugbestand' ? '10vh' : 0}
+                          mt={item.label === 'Fahrzeugbestand' ? '15vh' : 0}
                           onClick={() =>
                             handleMobileNavigation(
                               item.to,
