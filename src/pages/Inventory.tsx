@@ -26,63 +26,55 @@ import {
   FiExternalLink,
   FiZoomIn,
   FiZoomOut,
-  FiRotateCcw
+  FiRotateCcw,
+  FiGrid,
+  FiList,
 } from 'react-icons/fi'
 import { LuExpand } from 'react-icons/lu'
+import { useNavigate, useParams } from 'react-router-dom'
 
-const vehicle = {
-  title: 'AUDI RS Q3 2.5 TFSI quattro S-Tronic',
-  subtitle:
-    '04.2021 | Halbautomatisch | Benzin | SUV / Geländewagen | 400 PS | Grau | Occasion',
-  price: 43800,
-  year: '2021',
-  transmission: 'Halbautomatisch',
-  fuel: 'Benzin',
-  body: 'SUV / Geländewagen',
-  drive: 'quattro (Allrad)',
-  power: '400 PS',
-  color: 'Grau',
-  condition: 'Occasion',
-  registration: '04.2021',
-  autoScoutUrl:
-    'https://www.autoscout24.ch/de/d/20980140?utm_source=app_share&utm_medium=social-network&utm_campaign=as24_share_ios',
+type Vehicle = {
+  id: string
+  title: string
+  subtitle: string
+  price: number
+  autoScoutUrl: string
+  galleryImages: { id: number; src: string; alt: string }[]
 }
 
-const galleryImages = [
+const vehicles: Vehicle[] = [
   {
-    id: 1,
-    src: '/current/card_1.jpg',
-    alt: 'Audi RS Q3 Frontansicht',
+    id: 'audi',
+    title: 'AUDI RS Q3 2.5 TFSI quattro S-Tronic',
+    subtitle:
+      '04.2021 | Halbautomatisch | Benzin | SUV / Geländewagen | 400 PS | Grau | Occasion',
+    price: 43800,
+    autoScoutUrl:
+      'https://www.autoscout24.ch/de/d/20980140?utm_source=app_share&utm_medium=social-network&utm_campaign=as24_share_ios',
+    galleryImages: [
+      { id: 1, src: '/current/car_1/card_1.jpg', alt: 'Audi RS Q3 Frontansicht' },
+      { id: 2, src: '/current/car_1/card_2.jpg', alt: 'Audi RS Q3 Frontansicht schräg' },
+      { id: 3, src: '/current/car_1/card_3.jpg', alt: 'Audi RS Q3 Heckansicht schräg' },
+      { id: 4, src: '/current/car_1/card_4.jpg', alt: 'Audi RS Q3 Heckansicht' },
+      { id: 5, src: '/current/car_1/card_5.jpg', alt: 'Audi RS Q3 Seitenansicht' },
+      { id: 6, src: '/current/car_1/card_6.jpg', alt: 'Audi RS Q3 Cockpit und Fahrersitz' },
+      { id: 7, src: '/current/car_1/card_7.jpg', alt: 'Audi RS Q3 Innenraum vorn' },
+    ],
   },
   {
-    id: 2,
-    src: '/current/card_2.jpg',
-    alt: 'Audi RS Q3 Frontansicht schräg',
-  },
-  {
-    id: 3,
-    src: '/current/card_3.jpg',
-    alt: 'Audi RS Q3 Heckansicht schräg',
-  },
-  {
-    id: 4,
-    src: '/current/card_4.jpg',
-    alt: 'Audi RS Q3 Heckansicht',
-  },
-  {
-    id: 5,
-    src: '/current/card_5.jpg',
-    alt: 'Audi RS Q3 Seitenansicht',
-  },
-  {
-    id: 6,
-    src: '/current/card_6.jpg',
-    alt: 'Audi RS Q3 Cockpit und Fahrersitz',
-  },
-  {
-    id: 7,
-    src: '/current/card_7.jpg',
-    alt: 'Audi RS Q3 Innenraum vorn',
+    id: 'cupra',
+    title: 'CUPRA 2.0 TSI 4Drive DSG',
+    subtitle:
+      '07.2021 | Halbautomatisch | Benzin | SUV / Geländewagen | 300 PS | Schwarz | Occasion',
+    price: 26900,
+    autoScoutUrl:
+      'https://www.autoscout24.ch/de/21068181?utm_source=app_share&utm_medium=social-network&utm_campaign=as24_share_ios',
+    galleryImages: [
+      { id: 1, src: '/current/car_2/card_1.jpg', alt: 'CUPRA 2.0 TSI Frontansicht' },
+      { id: 2, src: '/current/car_2/card_2.jpg', alt: 'CUPRA 2.0 TSI Seitenansicht' },
+      { id: 3, src: '/current/car_2/card_3.jpg', alt: 'CUPRA 2.0 TSI Heckansicht' },
+      { id: 4, src: '/current/car_2/card_4.jpg', alt: 'CUPRA 2.0 TSI Innenraum' },
+    ],
   },
 ]
 
@@ -94,35 +86,10 @@ const UNIFIED_HOVER_CENTERED = {
   transform: 'translateY(-50%) translateX(2px) scale(1.04)',
 }
 
-
-function SectionHeader({ title }: { title: string }) {
-  return (
-    <Box mb={{ base: 7, md: 8 }}>
-      <Flex align="center" gap={4}>
-        <Box
-          w="4px"
-          h={{ base: '26px', md: '32px' }}
-          bg="#b21a18"
-          borderRadius="full"
-          flexShrink={0}
-        />
-        <Heading
-          as="h1"
-          fontSize={{ base: 'md', md: 'xl' }}
-          lineHeight="1"
-          fontWeight="800"
-          letterSpacing="-0.035em"
-          color="white"
-          m={0}
-        >
-          {title}
-        </Heading>
-      </Flex>
-    </Box>
-  )
-}
-
 export default function Inventory() {
+  const navigate = useNavigate()
+  const { vehicleId } = useParams<{ vehicleId?: string }>()
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [selectedImageId, setSelectedImageId] = useState(1)
   const [isFullscreenOpen, setIsFullscreenOpen] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(1)
@@ -133,6 +100,14 @@ export default function Inventory() {
 
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
   const [touchEndX, setTouchEndX] = useState<number | null>(null)
+
+  const selectedVehicleId = vehicleId && vehicles.some((item) => item.id === vehicleId)
+    ? vehicleId
+    : null
+  const vehicle =
+    vehicles.find((item) => item.id === selectedVehicleId) ?? vehicles[0]
+  const galleryImages = vehicle.galleryImages
+  const inquiryHref = `mailto:info@alpenautomobile.ch?subject=Fahrzeuganfrage%3A%20${encodeURIComponent(vehicle.title)}`
 
   const selectedImageIndex = galleryImages.findIndex(
     (image) => image.id === selectedImageId,
@@ -277,16 +252,193 @@ export default function Inventory() {
     }
   }
 
+  if (selectedVehicleId === null) {
+    return (
+      <Box
+        className="inventory-page"
+        as="main"
+        h={{ base: 'auto', xl: '100%' }}
+        minH={{ base: '100vh', xl: 0 }}
+        w="100%"
+        bg="#050505"
+        color="white"
+        display="flex"
+        flexDirection="column"
+        overflow={{ xl: 'hidden' }}
+      >
+        <Container
+          maxW="1600px"
+          px={{ base: 4, md: '6%' }}
+          py={{ base: 5, md: 8 }}
+          h={{ base: 'auto', xl: '100%' }}
+          minH={{ base: '100vh', xl: 0 }}
+          flex="1"
+          display="flex"
+          flexDirection="column"
+        >
+          <Flex justify="space-between" align="flex-start" mb={6} gap={4}>
+            <Box>
+              <Flex align="center" gap={3}>
+                <Box
+                  w="4px"
+                  h={{ base: '26px', md: '32px' }}
+                  bg="#b21a18"
+                  borderRadius="full"
+                  flexShrink={0}
+                />
+                <Box>
+                  <Heading
+                    as="h1"
+                    fontSize={{ base: 'md', md: 'xl' }}
+                    lineHeight="1"
+                    fontWeight="800"
+                    letterSpacing="-0.035em"
+                  >
+                    Fahrzeugbestand
+                  </Heading>
+                </Box>
+              </Flex>
+            </Box>
+
+            <Flex role="group" aria-label="Ansicht wählen" gap={1}>
+              <IconButton
+                aria-label="Rasteransicht"
+                aria-pressed={viewMode === 'grid'}
+                icon={<FiGrid />}
+                variant="ghost"
+                color={viewMode === 'grid' ? '#e52224' : 'whiteAlpha.700'}
+                onClick={() => setViewMode('grid')}
+                _hover={{ bg: 'whiteAlpha.100' }}
+              />
+              <IconButton
+                aria-label="Listenansicht"
+                aria-pressed={viewMode === 'list'}
+                icon={<FiList />}
+                variant="ghost"
+                color={viewMode === 'list' ? '#e52224' : 'whiteAlpha.700'}
+                onClick={() => setViewMode('list')}
+                _hover={{ bg: 'whiteAlpha.100' }}
+              />
+            </Flex>
+          </Flex>
+
+          <SimpleGrid
+            columns={viewMode === 'grid' ? { base: 1, md: 2, xl: 3 } : 1}
+            gridTemplateRows={
+              viewMode === 'list'
+                ? `repeat(${vehicles.length}, minmax(0, 1fr))`
+                : undefined
+            }
+            spacing={3}
+            flex="1"
+            minH={{ xl: 0 }}
+          >
+            {vehicles.map((item) => (
+              <Box
+                key={item.id}
+                h={{ xl: '100%' }}
+                overflow="hidden"
+                border="1px solid"
+                borderColor="whiteAlpha.200"
+                borderRadius="10px"
+                bg="#171717"
+              >
+                <Flex
+                  h={{ xl: '100%' }}
+                  direction={{
+                    base: 'column',
+                    sm: viewMode === 'list' ? 'row' : 'column',
+                  }}
+                >
+                  <Image
+                    src={item.galleryImages[0].src}
+                    alt={item.galleryImages[0].alt}
+                    w={{
+                      base: '100%',
+                      sm: viewMode === 'list' ? '300px' : '100%',
+                    }}
+                    h={{ base: '220px', sm: '270px', xl: '100%' }}
+                    flex={{ xl: viewMode === 'grid' ? 1 : 'none' }}
+                    minH={{ xl: 0 }}
+                    flexShrink={0}
+                    objectFit="cover"
+                    objectPosition="center"
+                    bg="#111"
+                  />
+
+                  <Flex direction="column" flex="1" p={3} minW={0}>
+                    <Heading as="h2" fontSize="md" fontWeight="600" mb={2}>
+                      {item.title}
+                    </Heading>
+                    <Text color="whiteAlpha.800" fontSize="sm" mb={4}>
+                      {item.subtitle}
+                    </Text>
+
+                    <Box h="1px" bg="whiteAlpha.200" mb={4} />
+                    <Text fontSize="xl" fontWeight="600" mb={3}>
+                      CHF {item.price.toLocaleString('de-CH')}.–
+                    </Text>
+
+                    <Flex mt="auto" gap={2}>
+                      <Button
+                        flex={viewMode === 'list' ? '0 1 180px' : 1}
+                        minW={0}
+                        h={viewMode === 'list' ? '40px' : '50px'}
+                        px={viewMode === 'list' ? 3 : 4}
+                        justifyContent="space-between"
+                        bg="#b91c1c"
+                        color="white"
+                        fontSize="sm"
+                        _hover={{ bg: '#a31919' }}
+                        onClick={() => {
+                          setSelectedImageId(1)
+                          setZoomLevel(1)
+                          navigate(`/inventory/${item.id}`)
+                        }}
+                      >
+                        Fahrzeug ansehen
+                        <ChevronRightIcon boxSize={5} />
+                      </Button>
+                      <Button
+                        as="a"
+                        href="tel:+41768193273"
+                        flex={viewMode === 'list' ? '0 1 120px' : 1}
+                        minW={0}
+                        h={viewMode === 'list' ? '40px' : '50px'}
+                        px={3}
+                        variant="outline"
+                        borderColor="whiteAlpha.300"
+                        color="whiteAlpha.900"
+                        fontSize="sm"
+                        leftIcon={<FiPhone size={16} />}
+                        _hover={{ bg: 'whiteAlpha.100' }}
+                      >
+                        Anrufen
+                      </Button>
+                    </Flex>
+                  </Flex>
+                </Flex>
+              </Box>
+            ))}
+          </SimpleGrid>
+        </Container>
+      </Box>
+    )
+  }
+
   return (
     <Box
       className="inventory-page"
       as="main"
       position="relative"
-      minH="100vh"
+      h={{ base: 'auto', xl: '100%' }}
+      minH={{ base: '100vh', xl: 0 }}
       w="100%"
       bg="#000000"
       color="white"
       overflow="hidden"
+      display="flex"
+      flexDirection="column"
     >
       <Box
         className="inventory-page-background"
@@ -317,20 +469,38 @@ export default function Inventory() {
         px={{ base: 4, md: '6%' }}
         pt={{ base: 5, md: 10 }}
         pb={{ base: 8, md: 0 }}
-        minH="100vh"
+        h={{ base: 'auto', xl: '100%' }}
+        minH={{ base: '100vh', xl: 0 }}
         flex="1"
+        display="flex"
+        flexDirection="column"
         overflowY={{
           base: 'visible',
-          md: 'hidden',
+          xl: 'hidden',
         }}
         css={{
           WebkitOverflowScrolling: 'touch',
         }}
       >
-      <SectionHeader title="Fahrzeugbestand" />
+      <Button
+        mb={5}
+        w="auto"
+        alignSelf="flex-start"
+        variant="ghost"
+        color="whiteAlpha.800"
+        px={0}
+        justifyContent="flex-start"
+        leftIcon={<ChevronLeftIcon />}
+        onClick={() => navigate('/inventory')}
+        _hover={{ bg: 'whiteAlpha.100' }}
+      >
+        Zur Bestandsübersicht
+      </Button>
 
       <Flex
         className="inventory-layout"
+        flex={{ xl: 1 }}
+        minH={{ xl: 0 }}
         mt={{
           base: 6,
           md: 8,
@@ -349,14 +519,20 @@ export default function Inventory() {
           className="inventory-gallery"
           flex="1"
           minW={0}
+          minH={{ xl: 0 }}
+          display={{ xl: 'flex' }}
+          flexDirection={{ xl: 'column' }}
         >
           <Box
             className="inventory-main-image"
             position="relative"
+            flex={{ xl: 1 }}
+            minH={{ xl: 0 }}
             h={{
               base: '260px',
               sm: '340px',
               md: '560px',
+              xl: 'auto',
             }}
             borderRadius="xl"
             overflow="hidden"
@@ -439,6 +615,7 @@ export default function Inventory() {
             className="inventory-thumbnails"
             mt={3}
             gap={2}
+            flexShrink={0}
             overflowX="auto"
             pb={1}
             css={{
@@ -514,7 +691,7 @@ export default function Inventory() {
           >
             <Button
               as="a"
-              href="mailto:info@alpenautomobile.ch?subject=Fahrzeuganfrage%3A%20AUDI%20RS%20Q3%202.5%20TFSI%20quattro%20S-Tronic"
+              href={inquiryHref}
               w="100%"
               h="46px"
               bg="#b21a18"
@@ -568,6 +745,7 @@ export default function Inventory() {
             minH={{
               base: 'auto',
               md: '454px',
+              xl: 0,
             }}
             px={{
               base: 5,
@@ -708,7 +886,7 @@ export default function Inventory() {
               >
                 <Button
                   as="a"
-                  href="mailto:info@alpenautomobile.ch?subject=Fahrzeuganfrage%3A%20AUDI%20RS%20Q3%202.5%20TFSI%20quattro%20S-Tronic"
+                  href={inquiryHref}
                   w="100%"
                   h="52px"
                   borderRadius="6px"

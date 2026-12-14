@@ -98,7 +98,7 @@ export default function App() {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route
-            path="/inventory"
+            path="/inventory/:vehicleId?"
             element={<Inventory />}
           />
           <Route
