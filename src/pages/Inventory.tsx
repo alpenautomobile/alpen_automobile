@@ -357,8 +357,8 @@ export default function Inventory() {
                       base: '100%',
                       sm: viewMode === 'list' ? '300px' : '100%',
                     }}
-                    h={{ base: '220px', sm: '270px', xl: '100%' }}
-                    flex={{ xl: viewMode === 'grid' ? 1 : 'none' }}
+                    h={{ base: '252px', sm: '305px', xl: '100%' }}
+                    flex={{ xl: viewMode === 'grid' ? 1.2 : 'none' }}
                     minH={{ xl: 0 }}
                     flexShrink={0}
                     objectFit="cover"
@@ -366,18 +366,45 @@ export default function Inventory() {
                     bg="#111"
                   />
 
-                  <Flex direction="column" flex="1" p={3} minW={0}>
-                    <Heading as="h2" fontSize="md" fontWeight="600" mb={2}>
-                      {item.title}
-                    </Heading>
-                    <Text color="whiteAlpha.800" fontSize="sm" mb={4}>
-                      {item.subtitle}
-                    </Text>
+                  <Flex
+                    direction="column"
+                    flex="1"
+                    px={4}
+                    pt={5}
+                    pb={3}
+                    minW={0}
+                  >
+                    <Box
+                      flex="1"
+                      display="flex"
+                      flexDirection="column"
+                      justifyContent="center"
+                    >
+                      <Heading
+                        as="h2"
+                        fontSize="md"
+                        fontWeight="600"
+                        mb={2}
+                      >
+                        {item.title}
+                      </Heading>
+                      <Text
+                        color="whiteAlpha.800"
+                        fontSize="sm"
+                        mb={4}
+                      >
+                        {item.subtitle}
+                      </Text>
 
-                    <Box h="1px" bg="whiteAlpha.200" mb={4} />
-                    <Text fontSize="xl" fontWeight="600" mb={3}>
-                      CHF {item.price.toLocaleString('de-CH')}.–
-                    </Text>
+                      <Box h="1px" bg="whiteAlpha.200" mb={4} />
+                      <Text
+                        fontSize="xl"
+                        fontWeight="600"
+                        mb={3}
+                      >
+                        CHF {item.price.toLocaleString('de-CH')}.–
+                      </Text>
+                    </Box>
 
                     <Flex mt="auto" gap={2}>
                       <Button
