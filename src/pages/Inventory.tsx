@@ -334,7 +334,7 @@ export default function Inventory() {
                 ? `repeat(${vehicles.length}, minmax(0, 1fr))`
                 : undefined
             }
-            spacing={3}
+            spacing={{ base: 6, md: 3 }}
             flex="1"
             minH={{ xl: 0 }}
           >

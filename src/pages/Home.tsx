@@ -154,6 +154,10 @@ export default function Home() {
                 }}
                 position="relative"
                 isolation="isolate"
+                transform={{
+                  base: 'translateY(15vh)',
+                  md: 'none',
+                }}
                 sx={{
                   /*
                    * Original iPad portrait behaviour.
@@ -287,6 +291,7 @@ export default function Home() {
                   content: '""',
                   position: 'absolute',
                   zIndex: -1,
+                  width: '100vw',
 
                   top: {
                     base: '-45px',
@@ -304,16 +309,16 @@ export default function Home() {
 
                   left: {
                     base: '-16px',
-                    md: '-5vw',
+                    md: '-16px',
                     lg: '-6vw',
-                    xl: '-7vw',
+                    xl: '-6vw',
                   },
 
                   right: {
-                    base: '-25px',
-                    md: '-110px',
-                    lg: '-140px',
-                    xl: '-180px',
+                    base: 'auto',
+                    md: 'auto',
+                    lg: 'auto',
+                    xl: 'auto',
                   },
 
                   background: {
@@ -528,6 +533,10 @@ export default function Home() {
                     base: 16,
                     md: 8,
                     xl: 6,
+                  }}
+                  transform={{
+                    base: 'translateY(5vh)',
+                    md: 'none',
                   }}
                   sx={{
                     [IPAD_LANDSCAPE]: {
