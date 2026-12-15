@@ -71,7 +71,7 @@ const vehicles: Vehicle[] = [
     title: 'CUPRA 2.0 TSI 4Drive DSG',
     subtitle:
       '07.2021 | Halbautomatisch | Benzin | SUV / Geländewagen | 300 PS | Schwarz | Occasion',
-    price: 26900,
+    price: 27900,
     autoScoutUrl:
       'https://www.autoscout24.ch/de/21068181?utm_source=app_share&utm_medium=social-network&utm_campaign=as24_share_ios',
     galleryImages: [
